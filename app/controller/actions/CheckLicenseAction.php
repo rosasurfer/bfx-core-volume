@@ -41,14 +41,14 @@ class CheckLicenseAction extends Action {
             $knownAccount = !is_null($license);
             $license = $license ?: $config->get('bfx.accounts.default');
             $expires = date('Ymd', time() + 1*MONTH);                       // extend license for 30 days
-            $reply = $account.'|'.$license.'|A|'.$expires.'|mt4tfv|ok';
+            $respTxt = $account.'|'.$license.'|A|'.$expires.'|mt4tfv|ok';
         }
         else {
-            $reply = 'ERROR: '.($account=="" ? 'Missing':'Invalid').' account number.|no';
+            $respTxt = 'ERROR: '.($account=="" ? 'Missing':'Invalid').' account number.|no';
         }
-        $knownAccount || Logger::log('reply: '.$reply, L_INFO);             // log requests for unknown accounts
+        $knownAccount || Logger::log('response: '.$respTxt, L_INFO);        // log requests for unknown accounts only
 
-        echo $reply;
+        echo $respTxt;
         return null;
     }
 }
