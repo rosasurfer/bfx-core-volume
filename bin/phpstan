@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# Conveniant wrapper for PHPStan. Sets default values and adds command-line support for using baseline files
-# (a feature PHPStan lacks). Also supports switching between multiple PHP and/or PHPStan versions.
+# Conveniant wrapper for PHPStan. Sets default values and adds command-line support for including baseline files.
+# Also supports switching between multiple PHP and/or PHPStan versions.
 #
 # Usage:                                   All arguments are optional.
 #   phpstan [COMMAND] [options] [--] [PATH...]
@@ -39,11 +39,7 @@
 shopt -s inherit_errexit 2>/dev/null || :
 set -eEuo pipefail
 
-exec 3>&1                                               # duplicate original STDOUT
-
-
 # --- functions ----------------------------------------------------------------------------------------------------------------------------
-
 
 #
 # Print a message to STDERR and exit the script/subshell.
@@ -55,7 +51,6 @@ function fail() {
   exit 127
 }
 
-
 #
 # Print a message to STDERR but don't exit the script/subshell.
 #
@@ -64,7 +59,6 @@ function fail() {
 function stderr() {
   echo "$@" >&2
 }
-
 
 #
 # Error handler. Shows the location of the last error if env variable TRACE is set to a non-zero value.
@@ -88,7 +82,6 @@ function onError() {
   return "$exitStatus"
 }
 trap onError ERR
-
 
 #
 # Read configuration files in isolation and extract the requested variables.
@@ -120,7 +113,6 @@ function readConfig() {
   )
 }
 
-
 #
 # Finds a specified command in the PATH and makes sure it's not this script itself. Prints the found command.
 #
@@ -139,6 +131,7 @@ function findCommand() {
   return 1
 }
 
+exec 3>&1                                                       # duplicate original STDOUT
 
 #
 # Whether to colorize the output in the current context.
@@ -158,7 +151,6 @@ function useColors() {
 
   return $((!color))
 }
-
 
 # --- end of functions ---------------------------------------------------------------------------------------------------------------------
 
@@ -201,12 +193,12 @@ declare phpstan phpstanCmd isExternalPhpstan=0
 if [[ -n "$PHPSTAN" ]]; then                                    # a user-specified command
   phpstanCmd="$PHPSTAN"
   phpstan="$(findCommand "$PHPSTAN")" || fail "PHPStan executable not found: $PHPSTAN"
-  isExternalPhpstan=1                                           # TODO: make sure phpstan is not this script itself
+  isExternalPhpstan=1
 else
   phpstanCmd='vendor/bin/phpstan'
   phpstan="$vendorDir/bin/phpstan"                              # search vendor directory
   phpstan="${phpstan#./}"
-  if [[ ! -f "$phpstan" ]]; then                                # TODO: make sure phpstan is not this script itself
+  if [[ ! -f "$phpstan" ]]; then
     phpstanCmd='phpstan' && phpstan="$(findCommand phpstan)" || {
       phpstanCmd='phpstan.phar' && phpstan="$(findCommand phpstan.phar)" || fail "PHPStan executable not found"
     }
@@ -403,6 +395,4 @@ fi
 
 
 # call PHPStan
-"$php" "$phpstan" "$@" || exit $?
-
-exit 0
+"$php" "$phpstan" "$@"
