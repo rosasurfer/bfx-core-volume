@@ -16,7 +16,7 @@ Demonstration
 The project is hosted on a [demo server](http://bfx.rosasurfer.com/). The indicator is included and can be downloaded
 [here](etc/mql4). It consists of an MQL4 indicator and an MQL4 library. To use the indicator with the demo server add the line
 
-```138.201.82.87  www.bankersfx.com```
+```95.217.73.177  www.bankersfx.com```
 
 to your system's DNS configuration file ```C:\Windows\System32\drivers\etc\hosts```.
 
@@ -76,4 +76,4 @@ Use **BANKERSSCAM** (11 capital letters) for input parameter `unique user id` (a
 for all MT4 accounts (demo and real).
 
 
-ps: Imho the acronym "BankersFX TFV" stands for "**T**rade with **F**ake **V**olume".
+ps: Imho the acronym "BankersFX TFV" stands for "(**T**)rade with (**F**)ake (**V**)olume".
